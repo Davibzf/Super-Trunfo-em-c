@@ -24,27 +24,30 @@ int main(){
     printf("3. Recuo\n");
 
     printf("Escolha a comparacao: ");
-    scanf("%i", &atributo1);
+    if (scanf("%d", &atributo1) != 1 || atributo1 < 1 || atributo1 > 3) {
+        fprintf(stderr, "Atributo invalido.\n");
+        return EXIT_FAILURE;
+    }
 
     switch(atributo1)
     {
         case 1:
             printf("Voce escolheu ataque!\n");
-            resultado1 = ataque1 > ataque2 ? 1:0;
+            resultado1 = (ataque1 > ataque2) - (ataque1 < ataque2);
             printf("ataque1: %i e ataque2: %i\n",  ataque1, ataque2);
         break;
         case 2:
             printf("Voce escolheu defesa!\n");
-            resultado1 = defesa1 > defesa2 ? 1:0;
+            resultado1 = (defesa1 > defesa2) - (defesa1 < defesa2);
             printf("defesa1: %i e defesa2: %i\n",  defesa1, defesa2);
         break;
         case 3:
             printf("Voce escolheu recuo!\n");
-            resultado1 = recuo1 > recuo2 ? 1:0;
+            resultado1 = (recuo1 > recuo2) - (recuo1 < recuo2);
             printf("recuo1: %i e recuo2: %i\n",  recuo1, recuo2);
         break;
         default:
-            printf("Posibilidade invalida!\n");
+            return EXIT_FAILURE;
     }   
 
     printf("Escolha o segundo atributo:\n");
@@ -53,32 +56,32 @@ int main(){
     printf("3. Recuo\n");
 
     printf("Escolha a comparacao: ");
-    scanf("%i", &atributo2);
+    if (scanf("%d", &atributo2) != 1 || atributo2 < 1 || atributo2 > 3 || atributo1 == atributo2) {
+        fprintf(stderr, "Segundo atributo invalido ou repetido.\n");
+        return EXIT_FAILURE;
+    }
 
-    if (atributo1 != atributo2){
-        switch(atributo2)
+    switch(atributo2)
             {
                 case 1:
                     printf("Voce escolheu ataque!\n");
-                    resultado2 = ataque1 > ataque2 ? 1:0;
+                    resultado2 = (ataque1 > ataque2) - (ataque1 < ataque2);
                     printf("ataque1: %i e ataque2: %i\n",  ataque1, ataque2);
                 break;
                 case 2:
                     printf("Voce escolheu defesa!\n");
-                    resultado2 = defesa1 > defesa2 ? 1:0;
+                    resultado2 = (defesa1 > defesa2) - (defesa1 < defesa2);
                     printf("defesa1: %i e defesa2: %i\n",  defesa1, defesa2);
                 break;
                 case 3:
                     printf("Voce escolheu recuo!\n");
-                    resultado2 = recuo1 > recuo2 ? 1:0;
+                    resultado2 = (recuo1 > recuo2) - (recuo1 < recuo2);
                     printf("recuo1: %i e recuo2: %i\n",  recuo1, recuo2);
                 break;
                 default:
-                    printf("Posibilidade invalida!\n");
+                    return EXIT_FAILURE;
             } 
-    } else{
-         printf("Atributo ja escolhido anteriormente!");
-    }
 
-    printf("os resultados do atributos da primeira escolha: %i e segunda escolha: %i",  resultado1, resultado2);
+    printf("Resultados (1: carta 1, 0: empate, -1: carta 2): %i e %i\n", resultado1, resultado2);
+    return EXIT_SUCCESS;
 }
